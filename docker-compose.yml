@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  webhook-multiplexer:
+    build: .
+    container_name: webhook-multiplexer
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      # Optional: Pre-configure targets via environment variable
+      # - WEBHOOK_TARGETS=[{"name":"Home1","url":"http://ha1.local/webhook"},{"name":"Home2","url":"http://ha2.local/webhook"}]
+    restart: unless-stopped
